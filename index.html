@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Gift 🎄</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ display:grid;place-items:center;
+ background:linear-gradient(#123c32,#831e2a);
+ color:white;font-family:Arial;
+ text-align:center;overflow:hidden;
+}
+main{padding:20px;z-index:2;width:95%}
+h1{color:#ffdf89}
+button{
+ border:0;border-radius:25px;
+ padding:14px 22px;font-size:18px;
+ background:#fff0cb;color:#75202a;
+}
+#gift{font-size:100px;background:none;
+ animation:bounce 1.5s infinite}
+@keyframes bounce{
+ 50%{transform:translateY(-12px)}
+}
+.snow{
+ position:fixed;top:-30px;
+ animation:fall linear infinite;
+ pointer-events:none;
+}
+@keyframes fall{
+ to{transform:translateY(110vh)}
+}
+img,video{
+ width:100%;max-height:40vh;
+ object-fit:contain;border-radius:15px;
+}
+#card,#scare,#end[hidden]{display:none}
+#scare{
+ position:fixed;inset:0;
+ background:#101010;color:white;
+ z-index:5;display:grid;
+ place-content:center;gap:20px;
+}
+#scare[hidden],[hidden]{display:none!important}
+#ghost{font-size:150px}
+</style>
+</head>
+<body>
+<main>
+<section id="start">
+<h1>🎄 Merry Christmas 🎄</h1>
+<p>A little surprise for you ✨</p>
+<button id="gift">🎁</button>
+<p>Tap the gift to open</p>
+</section>
+
+<section id="card" hidden>
+<h1>💌 Christmas Wish</h1>
+<img src="photo.jpg" alt="My photo">
+<p>May your Christmas be filled with happiness and beautiful memories.</p>
+<video controls playsinline>
+<source src="video.mp4" type="video/mp4">
+</video>
+<p><button id="next">One more surprise ✨</button></p>
+</section>
+
+<section id="end" hidden>
+<h1>🎄 Merry Christmas!</h1>
+<p>Surprise! 👻</p>
+<button onclick="location.reload()">Start again</button>
+</section>
+</main>
+
+<div id="scare" hidden>
+<div id="ghost">👻</div>
+<h1>BOO!</h1>
+<button id="close">Merry Christmas 🎁</button>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+$('gift').onclick=()=>{
+ $('start').hidden=true;
+ $('card').hidden=false;
+};
+$('next').onclick=()=>{
+ $('card').hidden=true;
+ $('scare').hidden=false;
+};
+$('close').onclick=()=>{
+ $('scare').hidden=true;
+ $('end').hidden=false;
+};
+for(let i=0;i<30;i++){
+ let s=document.createElement('span');
+ s.className='snow';
+ s.textContent='❄';
+ s.style.left=Math.random()*100+'vw';
+ s.style.animationDuration=(5+Math.random()*6)+'s';
+ s.style.animationDelay=Math.random()*5+'s';
+ document.body.appendChild(s);
+}
+</script>
+</body>
+</html
